@@ -106,6 +106,19 @@ def home(request):
         ],
         'projects': [
             {
+                'title': 'Personal Portfolio Website',
+                'category': 'django',
+                'tag': 'Django Full Stack',
+                'description': (
+                    'Designed and deployed a gold-themed interactive portfolio website using '
+                    'Python, Django, HTML, CSS, and JavaScript. Includes particle animations, '
+                    'resume download, project filters, and a Gmail SMTP contact form on Vercel.'
+                ),
+                'tech': ['Python', 'Django', 'HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+                'url': 'https://thirumal-portfolio-liard.vercel.app/',
+                'icon': 'fa-crown',
+            },
+            {
                 'title': 'Vegetable Market',
                 'category': 'frontend',
                 'tag': 'Frontend Web App',
