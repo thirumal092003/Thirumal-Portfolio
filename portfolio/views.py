@@ -216,12 +216,16 @@ def contact_submit(request):
             status=400,
         )
 
-    ContactMessage.objects.create(
-        name=name,
-        email=email,
-        subject=subject,
-        message=message,
-    )
+    # Save to DB when writable (local dev); Vercel serverless filesystem is read-only
+    try:
+        ContactMessage.objects.create(
+            name=name,
+            email=email,
+            subject=subject,
+            message=message,
+        )
+    except Exception:
+        pass
 
     # Send email notification if SMTP credentials are configured
     email_sent = False
