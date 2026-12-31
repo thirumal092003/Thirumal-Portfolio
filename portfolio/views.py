@@ -228,32 +228,44 @@ def contact_submit(request):
         pass
 
     # Send email notification if SMTP credentials are configured
-    email_sent = False
-    if settings.SMTP_USER and settings.SMTP_PASSWORD:
-        try:
-            body = (
-                f"New Portfolio Contact Message\n"
-                f"-----------------------------\n"
-                f"Name: {name}\n"
-                f"Email: {email}\n"
-                f"Subject: {subject}\n\n"
-                f"Message:\n{message}\n"
-            )
-            send_mail(
-                subject=f"[Portfolio] {subject}",
-                message=body,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[settings.CONTACT_RECEIVER_EMAIL],
-                fail_silently=False,
-            )
-            email_sent = True
-        except Exception:
-            email_sent = False
+    if not (settings.SMTP_USER and settings.SMTP_PASSWORD):
+        return JsonResponse(
+            {
+                'status': 'error',
+                'message': 'Email credentials are not configured on the server (missing EMAIL_HOST_USER or EMAIL_HOST_PASSWORD).',
+            },
+            status=500,
+        )
+
+    try:
+        body = (
+            f"New Portfolio Contact Message\n"
+            f"-----------------------------\n"
+            f"Name: {name}\n"
+            f"Email: {email}\n"
+            f"Subject: {subject}\n\n"
+            f"Message:\n{message}\n"
+        )
+        send_mail(
+            subject=f"[Portfolio] {subject}",
+            message=body,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.CONTACT_RECEIVER_EMAIL],
+            fail_silently=False,
+        )
+    except Exception as exc:
+        return JsonResponse(
+            {
+                'status': 'error',
+                'message': f'Email failed to send: {exc}',
+            },
+            status=500,
+        )
 
     return JsonResponse({
         'status': 'success',
-        'email_sent': email_sent,
-        'message': f'Thank you, {name}! Your message has been received.',
+        'email_sent': True,
+        'message': f'Thank you, {name}! Your message has been sent to my email.',
     })
 
 
