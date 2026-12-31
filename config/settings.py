@@ -132,11 +132,13 @@ if SMTP_USER and SMTP_PASSWORD:
     MAILERS = {
         'default': {
             'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
-            'HOST': 'smtp.gmail.com',
-            'PORT': 587,
-            'USE_TLS': True,
-            'USERNAME': SMTP_USER,
-            'PASSWORD': SMTP_PASSWORD,
+            'OPTIONS': {
+                'host': 'smtp.gmail.com',
+                'port': 587,
+                'use_tls': True,
+                'username': SMTP_USER,
+                'password': SMTP_PASSWORD,
+            },
         },
     }
 else:
